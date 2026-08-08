@@ -6,6 +6,7 @@ import {
   type JobRequestFormErrors,
 } from '../lib/validateJobRequest'
 import { submitJobRequest } from '../lib/submitJobRequest'
+import './JobRequestForm.css'
 
 const SERVICE_TYPE_OPTIONS = ['Installation', 'Repair', 'Maintenance', 'Emergency']
 const URGENCY_OPTIONS = ['Emergency', 'Normal', 'Scheduled']
