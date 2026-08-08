@@ -15,11 +15,13 @@ export async function submitJobRequest(values: JobRequestFormValues): Promise<Su
     })
 
     if (!response.ok) {
+      console.error('Job request submission failed with status', response.status)
       return { ok: false, message: GENERIC_ERROR_MESSAGE }
     }
 
     return { ok: true }
-  } catch {
+  } catch (error) {
+    console.error('Job request submission failed', error)
     return { ok: false, message: GENERIC_ERROR_MESSAGE }
   }
 }

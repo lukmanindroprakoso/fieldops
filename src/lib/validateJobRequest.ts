@@ -11,6 +11,7 @@ export type JobRequestFormValues = {
 export type JobRequestFormErrors = Partial<Record<keyof JobRequestFormValues, string>>
 
 const PHONE_ALLOWED_CHARS = /^[0-9+()\-\s]+$/
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function validateJobRequest(values: JobRequestFormValues): JobRequestFormErrors {
   const errors: JobRequestFormErrors = {}
@@ -31,8 +32,11 @@ export function validateJobRequest(values: JobRequestFormValues): JobRequestForm
     }
   }
 
-  if (!values.email.trim()) {
+  const email = values.email.trim()
+  if (!email) {
     errors.email = 'Email is required.'
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = 'Enter a valid email address.'
   }
 
   if (!values.address.trim()) {
