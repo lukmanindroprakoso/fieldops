@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Superpowers scratch state (brainstorm sessions, SDD workspaces)
+.superpowers/
