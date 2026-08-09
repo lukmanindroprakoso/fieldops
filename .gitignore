@@ -25,3 +25,7 @@ dist-ssr
 
 # Superpowers scratch state (brainstorm sessions, SDD workspaces)
 .superpowers/
+
+# Playwright MCP manual-testing artifacts
+.playwright-mcp/
+/*.png
