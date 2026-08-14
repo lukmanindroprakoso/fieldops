@@ -1,16 +1,25 @@
 import type { JobRequestFormValues } from './validateJobRequest'
 
-const WEBHOOK_URL = 'https://n8n.paistudio.co/form-test/dce8db5f-f06c-4fe6-b834-f67f29241340'
+const WEBHOOK_URL = import.meta.env.VITE_MAKE_WEBHOOK_URL
+const API_KEY = import.meta.env.VITE_MAKE_API_KEY
 
 export type SubmitResult = { ok: true } | { ok: false; message: string }
 
 const GENERIC_ERROR_MESSAGE = 'Something went wrong — please try again.'
 
 export async function submitJobRequest(values: JobRequestFormValues): Promise<SubmitResult> {
+  if (!WEBHOOK_URL) {
+    console.error('VITE_MAKE_WEBHOOK_URL is not set')
+    return { ok: false, message: GENERIC_ERROR_MESSAGE }
+  }
+
   try {
     const response = await fetch(WEBHOOK_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(API_KEY ? { 'x-make-apikey': API_KEY } : {}),
+      },
       body: JSON.stringify(values),
     })
 

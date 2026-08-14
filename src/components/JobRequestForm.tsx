@@ -8,17 +8,31 @@ import {
 import { submitJobRequest } from '../lib/submitJobRequest'
 import './JobRequestForm.css'
 
-const SERVICE_TYPE_OPTIONS = ['Installation', 'Repair', 'Maintenance', 'Emergency']
-const URGENCY_OPTIONS = ['Emergency', 'Normal', 'Scheduled']
+const SERVICE_TYPE_OPTIONS = [
+  'Electrical',
+  'HVAC',
+  'Plumbing',
+  'Carpentry',
+  'Refrigeration',
+  'Solar',
+  'IT Networking',
+  'Painting',
+  'Landscaping',
+]
+const URGENCY_OPTIONS = ['Low', 'Medium', 'High']
 
 const EMPTY_VALUES: JobRequestFormValues = {
   name: '',
   phone: '',
   email: '',
-  address: '',
+  streetAddress: '',
+  city: '',
+  state: '',
+  postalCode: '',
   serviceType: '',
   description: '',
   urgency: '',
+  scheduledTime: '',
 }
 
 export function JobRequestForm() {
@@ -135,13 +149,52 @@ export function JobRequestForm() {
               </div>
 
               <div className="form-field form-field-wide">
-                <label htmlFor="address">Address *</label>
-                <textarea
-                  id="address"
-                  value={values.address}
-                  onChange={(e) => updateField('address', e.target.value)}
+                <label htmlFor="streetAddress">Street Address *</label>
+                <input
+                  id="streetAddress"
+                  type="text"
+                  placeholder="e.g. 123 Main St, Apt 4B"
+                  value={values.streetAddress}
+                  onChange={(e) => updateField('streetAddress', e.target.value)}
                 />
-                {errors.address && <span className="field-error">{errors.address}</span>}
+                {errors.streetAddress && (
+                  <span className="field-error">{errors.streetAddress}</span>
+                )}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="city">City *</label>
+                <input
+                  id="city"
+                  type="text"
+                  value={values.city}
+                  onChange={(e) => updateField('city', e.target.value)}
+                />
+                {errors.city && <span className="field-error">{errors.city}</span>}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="state">State/Province *</label>
+                <input
+                  id="state"
+                  type="text"
+                  value={values.state}
+                  onChange={(e) => updateField('state', e.target.value)}
+                />
+                {errors.state && <span className="field-error">{errors.state}</span>}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="postalCode">Postal Code *</label>
+                <input
+                  id="postalCode"
+                  type="text"
+                  value={values.postalCode}
+                  onChange={(e) => updateField('postalCode', e.target.value)}
+                />
+                {errors.postalCode && (
+                  <span className="field-error">{errors.postalCode}</span>
+                )}
               </div>
             </div>
           </div>
@@ -183,6 +236,19 @@ export function JobRequestForm() {
                   ))}
                 </select>
                 {errors.urgency && <span className="field-error">{errors.urgency}</span>}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="scheduledTime">Preferred Date &amp; Time *</label>
+                <input
+                  id="scheduledTime"
+                  type="datetime-local"
+                  value={values.scheduledTime}
+                  onChange={(e) => updateField('scheduledTime', e.target.value)}
+                />
+                {errors.scheduledTime && (
+                  <span className="field-error">{errors.scheduledTime}</span>
+                )}
               </div>
 
               <div className="form-field form-field-wide">

@@ -2,10 +2,14 @@ export type JobRequestFormValues = {
   name: string
   phone: string
   email: string
-  address: string
+  streetAddress: string
+  city: string
+  state: string
+  postalCode: string
   serviceType: string
   description: string
   urgency: string
+  scheduledTime: string
 }
 
 export type JobRequestFormErrors = Partial<Record<keyof JobRequestFormValues, string>>
@@ -39,8 +43,20 @@ export function validateJobRequest(values: JobRequestFormValues): JobRequestForm
     errors.email = 'Enter a valid email address.'
   }
 
-  if (!values.address.trim()) {
-    errors.address = 'Address is required.'
+  if (!values.streetAddress.trim()) {
+    errors.streetAddress = 'Street address is required.'
+  }
+
+  if (!values.city.trim()) {
+    errors.city = 'City is required.'
+  }
+
+  if (!values.state.trim()) {
+    errors.state = 'State/Province is required.'
+  }
+
+  if (!values.postalCode.trim()) {
+    errors.postalCode = 'Postal code is required.'
   }
 
   if (!values.serviceType) {
@@ -53,6 +69,12 @@ export function validateJobRequest(values: JobRequestFormValues): JobRequestForm
 
   if (!values.urgency) {
     errors.urgency = 'Select an urgency level.'
+  }
+
+  if (!values.scheduledTime) {
+    errors.scheduledTime = 'Select a preferred date and time.'
+  } else if (new Date(values.scheduledTime).getTime() < Date.now()) {
+    errors.scheduledTime = 'Preferred date and time must be in the future.'
   }
 
   return errors
